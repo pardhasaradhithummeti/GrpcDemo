@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+option csharp_namespace = "IndianCity";
+
+package india;
+
+message City {
+  int32 id = 1;
+  string name = 2;
+  string stateName = 3; 
+}
+message CityRequest {
+  int32 id = 1;
+}
+message CityResponse {
+  City city = 1;
+}
+
+message ListDataRequest
+{
+	string state=1;
+}
+message ListDataReply
+{
+	repeated CityResponse Cities = 1;
+}
+
+message CityAddRequest{
+	City newCity = 1 ;
+}
+service CityService {
+  rpc GetCity (CityRequest) returns (CityResponse);
+
+   // rpc Method ListData returns List of all cities in a given state
+  rpc ListData (ListDataRequest) returns (ListDataReply);
+
+  // 
+  rpc AddCity (CityAddRequest) returns (CityResponse) ;
+}
